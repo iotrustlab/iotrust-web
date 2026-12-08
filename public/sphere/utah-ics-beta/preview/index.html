@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <title>SPHERE utility floor replay</title>
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p>Unity floor replay</p><h1 id="title">Utility floor</h1></div>
+      <a href="https://iotrustlab.com/sphere/hello-world-3d/#step-domain" target="_blank" rel="noopener noreferrer">Full walkthrough</a>
+    </header>
+    <section class="stage" aria-label="3D process floor">
+      <canvas id="floor" tabindex="0" aria-label="Unity model of the selected utility"></canvas>
+      <div id="loading" role="status"><strong id="status">Loading the utility replay…</strong><progress id="progress" max="1"></progress></div>
+    </section>
+    <div class="controls">
+      <button id="play" type="button" disabled>Play replay</button>
+      <input type="range" id="timeline" min="0" max="1" step="0.1" value="0" disabled aria-label="Replay time in seconds">
+      <output id="time" for="timeline">0:00</output>
+    </div>
+    <div class="readings" aria-label="Operator readings at the selected replay time"><dl id="signals"></dl></div>
+    <footer><span>IOTrust Lab · Modeled utility replay</span><a href="https://iotrustlab.com/sphere/hello-world/" target="_blank" rel="noopener noreferrer">2D walkthrough</a></footer>
+  </main>
+</body>
+</html>
