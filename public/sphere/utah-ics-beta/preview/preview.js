@@ -221,4 +221,27 @@ window.addEventListener('pagehide', () => {
 canvas.addEventListener('webglcontextlost', showFailure);
 document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 
-start();
+// The permanent lab walkthrough has its own player. Direct workshop-preview
+// bookmarks share the shorter access window of the workshop catalog.
+async function openWorkshopPreview() {
+  const deadline = Date.parse('2026-12-16T08:00:00Z');
+  const leavePreview = () => location.replace('../');
+  if (Date.now() >= deadline) return leavePreview();
+  try {
+    const response = await fetch(
+      'https://utah-ics-catalog.proud-owlet-9643.chatgpt.site/api/cluster-edition',
+      { cache: 'no-store', credentials: 'omit', signal: controller.signal },
+    );
+    if (response.status === 410) return leavePreview();
+    if (!response.ok) return showFailure();
+    const {closesAt, serverTime} = await response.json();
+    const remaining = Math.min(deadline - Date.now(), closesAt - serverTime);
+    if (!Number.isFinite(remaining) || remaining <= 0) return leavePreview();
+    setTimeout(leavePreview, remaining);
+    await start();
+  } catch {
+    if (!disposed) showFailure();
+  }
+}
+
+openWorkshopPreview();
