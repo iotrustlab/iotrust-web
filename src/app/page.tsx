@@ -22,6 +22,7 @@ import { TeamMemberCard } from '@/components/team-member-card';
 import LogoMark from '@/components/logo-mark';
 import { ObfuscatedEmailLink } from '@/components/obfuscated-email-link';
 import { MobileThemeAccordion } from '@/components/mobile-theme-accordion';
+import { CoverVideo } from '@/components/cover-video';
 import type { Course, FurryMember, Person, Publication } from '@/lib/data';
 import { getCourses, getLabInfo, getPublications, getPrincipalInvestigator, getCurrentTeam, getFurryMembers, getAlumni } from '@/lib/data';
 import { encodeEmailAddress } from '@/lib/email-obfuscation';
@@ -492,6 +493,7 @@ function RecentNews() {
   const leadImageIsPortrait =
     (lead as { imageLayout?: string }).imageLayout === 'portrait';
   const cover = lead as { coverKicker?: string; coverLabel?: string; coverCredit?: string };
+  const leadCoverVideo = (lead as { coverVideo?: { youtubeId: string; title: string; label?: string } }).coverVideo;
 
   return (
     <section id="news" className="scroll-mt-24 border-y border-gray-200 bg-[#fbfbfa] dark:border-white/10 dark:bg-gray-950">
@@ -587,16 +589,29 @@ function RecentNews() {
               </div>
             </Link>
           ) : lead.image ? (
+            <div>
+            {leadCoverVideo ? (
+              <CoverVideo
+                youtubeId={leadCoverVideo.youtubeId}
+                title={leadCoverVideo.title}
+                label={leadCoverVideo.label}
+                image={withBasePath(lead.image)}
+                alt={lead.title}
+                sizes="(max-width: 1024px) 100vw, 46rem"
+              />
+            ) : null}
             <Link href={`/news/${lead.id}`} className="group block text-inherit">
-              <figure className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-gray-100 ring-1 ring-gray-300 transition-colors group-hover:ring-brand-300 dark:bg-white/[0.055] dark:ring-white/15 dark:group-hover:ring-brand-500">
-                <Image
-                  src={withBasePath(lead.image)}
-                  alt={lead.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                  sizes="(max-width: 1024px) 100vw, 46rem"
-                />
-              </figure>
+              {leadCoverVideo ? null : (
+                <figure className="relative aspect-[3/2] w-full overflow-hidden rounded-lg bg-gray-100 ring-1 ring-gray-300 transition-colors group-hover:ring-brand-300 dark:bg-white/[0.055] dark:ring-white/15 dark:group-hover:ring-brand-500">
+                  <Image
+                    src={withBasePath(lead.image)}
+                    alt={lead.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                    sizes="(max-width: 1024px) 100vw, 46rem"
+                  />
+                </figure>
+              )}
               {cover.coverKicker || cover.coverCredit ? (
                 <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-gray-200 pb-3 text-xs dark:border-white/10">
                   {cover.coverKicker ? (
@@ -640,6 +655,7 @@ function RecentNews() {
                 </span>
               </div>
             </Link>
+            </div>
           ) : (
             <Link
               href={`/news/${lead.id}`}

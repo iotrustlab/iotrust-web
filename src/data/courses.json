@@ -19,6 +19,25 @@
       ]
     },
     {
+      "id": "cs-6494-5494-cps-iot-security",
+      "title": "CS 6494/5494: Cyber-Physical Systems and IoT Security",
+      "code": "CS 6494/5494",
+      "institution": "University of Utah",
+      "terms": ["Fall 2026"],
+      "description": "Course on the security, safety, and privacy of software-driven systems that sense and act on the physical world, from industrial control systems and IoT devices to autonomous robots and drones. Students combine current research with controlled hands-on experimentation, two team-based security challenges, and a semester research project.",
+      "level": "Graduate",
+      "credits": 3,
+      "prerequisites": ["Graduate standing or instructor permission"],
+      "topics": [
+        "Industrial Control Systems",
+        "Embedded and IoT Devices",
+        "Autonomous Robots and Drones",
+        "Process Safety",
+        "AI and LLM Agents",
+        "Runtime Guardrails"
+      ]
+    },
+    {
       "id": "cs-6963-5963-cps-security",
       "title": "CS 6963/5963: CPS/IoT Security and Safety",
       "code": "CS 6963/5963",

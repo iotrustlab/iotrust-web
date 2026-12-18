@@ -1,5 +1,86 @@
 [
   {
+    "id": "2026-thunderdome-ctf2",
+    "title": "Students Attack and Defend a Drone in IOTrust Lab's Thunderdome CTF-2",
+    "date": "2026-12-17",
+    "tags": ["Teaching", "Drone Security", "CTF"],
+    "summary": "In CTF-2, the drone-security capture-the-flag of Luis Garcia's CS 6494/5494 course, six student teams took turns flying an autonomous drone over a simulated University of Utah campus while another team tried to mislead it by spoofing its sensors. It ran on Thunderdome, a testbed designed and built in-house at IOTrust Lab.",
+    "body": [
+      "An autopilot is only as trustworthy as its sensors. GPS tells a drone where it is, a barometer tells it how high it is flying, and if someone can feed those sensors convincing lies, the drone can drift off course while every number on the ground station still looks reasonable. This fall, students in [Luis Garcia](/people/lag)'s [Cyber-Physical Systems and IoT Security](https://class-tools.app.utah.edu/syllabus/1268/17552/CS_6494_Fall_2026_Core_Syllabus.pdf) course (CS 6494/5494) worked both sides of that problem in CTF-2, the course's second capture-the-flag of the semester. The first had them defending a water treatment plant on the NSF [SPHERE](https://sphere-project.net/) testbed. This one moved to the air, on Thunderdome, a drone-security testbed designed and built in-house at IOTrust Lab.",
+      "Each match paired two of the six student teams. The blue team flew an autonomous delivery mission from Rice-Eccles Stadium to the Marriott Library and back, watching telemetry, running its own detection scripts, and switching flight modes when something looked off. The red team sat between the drone and its sensors and could alter the GPS position and velocity and the barometric readings the autopilot received, within limits on how far, how fast, and when. Across the preliminary sessions, every team defended once and attacked once.",
+      "Those matches ran [ArduPilot](https://ardupilot.org/), the open-source autopilot used on many real drones, over a simulated model of campus. A 3D digital twin showed each flight live on the classroom projector, and an automated referee scored it from the simulator's ground truth: where the drone really was, not where its autopilot believed it was. That gap is what the teams were fighting over. A careful attacker does not jump the position all at once, which is easy to catch. It walks the position off a little at a time and keeps the reported velocity consistent, so the lie holds together.",
+      {
+        "type": "figure",
+        "image": "/images/news/ctf2-match6-spoofed-path.jpg",
+        "variant": "photo",
+        "width": 1920,
+        "height": 1080,
+        "alt": "Map of the University of Utah campus between Rice-Eccles Stadium and the Marriott Library, showing a drone's planned route as a dashed line, its actual path in blue and red, and a marker for where its autopilot believes it is.",
+        "caption": "Match 6, four minutes into Team 4's flight, reconstructed from the archived match record. The dashed line is the planned route. Blue is the drone's actual path, red is where it actually flew while Team 3 was spoofing its GPS, and the hollow ring marks where the autopilot believed it was.",
+        "credit": "Still from the CTF-2 film"
+      },
+      "For the final on December 2, Teams 2 and 3 met on real hardware. A flight controller and its motors sat in a gimbal at the front of the room, free to tilt and turn but held in place, and connected to the same simulated campus. This setup is called hardware in the loop: the electronics and motors in the room were real, while the campus they flew over existed only in software.",
+      "The final did not count toward the standings. A severe voltage drop during the flight pointed to an equipment problem rather than anything either team did. Standings and awards were settled from a review of the archived match records, not only the live scores. Team 3 finished as champion, Team 1 won Best Attack, Team 4 Best Defense, and Team 2 Best Recovery.",
+      {
+        "type": "figure",
+        "image": "/images/news/ctf2-trophies.jpg",
+        "variant": "photo",
+        "width": 1086,
+        "height": 610,
+        "alt": "Four trophies, each a small drone inside an octagonal frame on a black base, labeled Best Attack Team 1, Best Defense Team 4, Champion Team 3, and Best Recovery Team 2, CPS & IoT Security, Fall 2026.",
+        "caption": "The CTF-2 trophies: Best Attack (Team 1), Best Defense (Team 4), Champion (Team 3), and Best Recovery (Team 2).",
+        "credit": "Photo: IOTrust Lab"
+      },
+      "Everything the students flew was built at the lab, from the 3D-printed gimbal rig to the drone, its circuits, and the software that ties a real flight controller to a simulated campus. Garcia, the lab's principal investigator and the course's instructor, provided the vision and guidance behind both the testbed and the competition. [Nazmus Shakib Sayom](/people/nsssayom), a PhD student in the lab, led the build, wrote the testbed's software and firmware, and designed the competition and its automated referee. Undergraduate researchers [Lawrence Ponce](/people/lawrence), [Burke Dambly](/people/burke), and [Andrew Koebbe](/people/andrew_koebbe) built the hardware, 3D-printing the rig and designing the drone and its circuits through several rounds of redesign.",
+      "For Sayom, the course was familiar ground. He played his first capture-the-flag in it as a first-semester PhD student, and came back this fall as its teaching assistant to build one around his own research on drone security.",
+      "Thunderdome was built for research, and research projects still run on it. CTF-2 gave it a second use: a place where students can watch a drone wander from its route while its own instruments report nothing wrong, and practice catching it. The short film below follows three of the simulator matches and the final, with flight paths reconstructed from the archived match records and footage from the class sessions.",
+      {
+        "type": "video",
+        "youtubeId": "RJGDcUtz9_4",
+        "title": "Thunderdome CTF-2: Drone Security on IOTrust Lab's Testbed",
+        "credit": "Video: IOTrust Lab"
+      }
+    ],
+    "image": "/images/news/ctf2-thunderdome-final-rig.jpg",
+    "coverVideo": {
+      "youtubeId": "RJGDcUtz9_4",
+      "title": "Thunderdome CTF-2: Drone Security on IOTrust Lab's Testbed",
+      "label": "Watch the film · 4 min"
+    },
+    "coverKicker": "Thunderdome · CTF-2",
+    "coverCredit": "Still from the CTF-2 film",
+    "links": [
+      {
+        "label": "Watch the CTF-2 film on YouTube",
+        "url": "https://www.youtube.com/watch?v=RJGDcUtz9_4"
+      },
+      {
+        "label": "Course syllabus: CS 6494/5494, Fall 2026",
+        "url": "https://class-tools.app.utah.edu/syllabus/1268/17552/CS_6494_Fall_2026_Core_Syllabus.pdf"
+      },
+      {
+        "label": "Nazmus Shakib Sayom profile",
+        "url": "/people/nsssayom"
+      },
+      {
+        "label": "Luis Garcia profile",
+        "url": "/people/lag"
+      },
+      {
+        "label": "Lawrence Ponce profile",
+        "url": "/people/lawrence"
+      },
+      {
+        "label": "Burke Dambly profile",
+        "url": "/people/burke"
+      },
+      {
+        "label": "Andrew Koebbe profile",
+        "url": "/people/andrew_koebbe"
+      }
+    ]
+  },
+  {
     "id": "2026-pets-jainta-sensor-privacy",
     "title": "Jainta Paul Presents 'Sensor Privacy as a Spectrum' at PETS 2026 in Calgary",
     "date": "2026-07-24",

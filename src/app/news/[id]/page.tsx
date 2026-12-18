@@ -22,15 +22,26 @@ function formatDate(date: string) {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-// A body entry is either a paragraph string or a figure block.
+// A body entry is a paragraph string, a figure block, or a YouTube video block.
+// "diagram" (default) sits on a white mat; "photo" runs edge to edge.
 type FigureBlock = {
   type: "figure";
   image: string;
   alt: string;
   caption?: string;
   credit?: string;
+  variant?: "diagram" | "photo";
+  width?: number;
+  height?: number;
 };
-type BodyBlock = string | FigureBlock;
+type VideoBlock = {
+  type: "video";
+  youtubeId: string;
+  title: string;
+  caption?: string;
+  credit?: string;
+};
+type BodyBlock = string | FigureBlock | VideoBlock;
 
 const inlineLinkClass =
   "font-medium text-brand-700 underline decoration-brand-300 underline-offset-[3px] transition-colors hover:text-brand-800 hover:decoration-brand-500 dark:text-brand-300 dark:decoration-brand-500/70 dark:hover:text-brand-200";
@@ -237,14 +248,48 @@ export default async function NewsPost({ params }: PageProps) {
                 if (block?.type === "figure") {
                   return (
                     <figure key={index} className="space-y-3 py-1">
-                      <div className="overflow-hidden rounded-lg bg-white p-4 ring-1 ring-gray-200 dark:ring-white/10">
+                      <div
+                        className={
+                          block.variant === "photo"
+                            ? "overflow-hidden rounded-lg bg-gray-100 ring-1 ring-gray-200 dark:bg-white/[0.055] dark:ring-white/10"
+                            : "overflow-hidden rounded-lg bg-white p-4 ring-1 ring-gray-200 dark:ring-white/10"
+                        }
+                      >
                         <Image
                           src={withBasePath(block.image)}
                           alt={block.alt}
-                          width={961}
-                          height={250}
+                          width={block.width ?? 961}
+                          height={block.height ?? 250}
                           className="h-auto w-full"
                           sizes="(max-width: 1024px) 100vw, 56rem"
+                        />
+                      </div>
+                      {block.caption || block.credit ? (
+                        <figcaption className="text-sm leading-6 text-gray-600 dark:text-gray-400">
+                          {block.caption ? renderInline(block.caption) : null}
+                          {block.credit ? (
+                            <span className="mt-1 block text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-gray-500">
+                              {block.credit}
+                            </span>
+                          ) : null}
+                        </figcaption>
+                      ) : null}
+                    </figure>
+                  );
+                }
+
+                if (block?.type === "video") {
+                  return (
+                    <figure key={index} className="space-y-3 py-1">
+                      <div className="relative aspect-video overflow-hidden rounded-lg bg-gray-950 ring-1 ring-gray-200 dark:ring-white/10">
+                        <iframe
+                          src={`https://www.youtube-nocookie.com/embed/${block.youtubeId}?rel=0`}
+                          title={block.title}
+                          loading="lazy"
+                          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          referrerPolicy="strict-origin-when-cross-origin"
+                          allowFullScreen
+                          className="absolute inset-0 h-full w-full border-0"
                         />
                       </div>
                       {block.caption || block.credit ? (
