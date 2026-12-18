@@ -21,6 +21,27 @@ Keep entries newest-first.
 
 ---
 
+## v2 — 2026-07-24 · Image-led cover, PETS 2026 front story
+
+**Front page — home `/#news`:**
+
+![Dispatch front page (home /#news), v2](assets/dispatch-v2-2026-12-17-front-page.png)
+
+**News index — `/news`:**
+
+![Dispatch news index (/news), v2](assets/dispatch-v2-2026-12-17-news-index.png)
+
+- **Front story:** *Jainta Paul Presents 'Sensor Privacy as a Spectrum' at PETS
+  2026 in Calgary* (July 24, 2026)
+- **Design:** The first landscape cover: the Calgary group photo leads the front
+  page, with a data-driven kicker and photo credit beneath it, and the headline,
+  summary, and tags below. The article itself carried the issue's first in-line
+  figure, hyperlinks, and citations.
+- **Captured at:** `203a3d9` (main, on 2026-12-17, before the CTF-2 issue).
+- **Retired by:** the CTF-2 issue, which promotes *Students Attack and Defend a
+  Drone in IOTrust Lab's Thunderdome CTF-2* to the front story (with a still
+  from the CTF-2 film as the cover) and lets article pages embed a YouTube video.
+
 ## v1 — 2026-07-24 · Serif masthead, KPCW front story
 
 **Front page — home `/#news`:**
